@@ -28,9 +28,9 @@ Land_Cover/
 |---|---|
 | `county_outlines.json` | Simplified outlines of the 133 jurisdictions |
 | `county_cover_by_year.csv` | Forest and farmland acres per jurisdiction, every year (`GEOID, year, ag, forest`) |
-| `county_cover_annual.csv` | Annual land-cover composition per jurisdiction |
-| `county_cover_snapshots.json` | Cover by class for the nine five-year snapshots |
-| `county_cumulative_development_annual.csv` | Cumulative new development per jurisdiction, by year |
+| `county_cover_annual.csv` | Acres in each of seven land-cover groups per jurisdiction, every year |
+| `county_cover_snapshots.json` | Cover by group per jurisdiction for the nine five-year snapshots |
+| `county_cumulative_development_annual.csv` | Cumulative new development per jurisdiction, by year, split by the cover it replaced (forest, farmland, shrub/grass, wetland, other) |
 | `county_development_intensity_annual.csv` | Cumulative development by type: open space, low, medium, high (`GEOID, year, open_space_acres, low_acres, medium_acres, high_acres`) |
 | `nlcd_class_areas.json` | Statewide acres per land-cover group, 1985 and 2025 |
 | `nlcd_asset_audit.json`, `run_manifest.json` | Which Earth Engine assets were read, and a record of the run |
