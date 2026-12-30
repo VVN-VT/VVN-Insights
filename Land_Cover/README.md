@@ -32,8 +32,8 @@ scripts/generate/   the figure scripts (below) and vvn_common.py
 
 ## Regenerate the figures
 
-No Earth Engine and no network needed. Python 3 with `numpy`, `pandas`,
-`Pillow` and `shapely`. From this folder:
+No Earth Engine and no network needed. Python 3 with `numpy`, `pandas` and
+`Pillow`. From this folder:
 
 ```bash
 for s in 10_maps 12_pace_chart 16_maps_3d 17_swipe_change \
