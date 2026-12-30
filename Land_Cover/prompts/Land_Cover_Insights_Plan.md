@@ -71,6 +71,23 @@ fell by about 1.42 million acres net and supplied about 398,100 acres to develop
 Never subtract one from the other, and never describe the difference as
 "the rest became shrub".
 
+**Period labels.** A five-year period is named by the years in which land first
+entered development: 1986–1990, 1991–1995, … 2021–2025 (the first interval opens
+in 1986, because 1985 is the baseline). Use these labels in prose, figure names,
+axis labels and alt text, and in the dashboard.
+
+**Denominators.** Land-cover composition uses total mapped area (including water).
+Shares of land (Northern Virginia's 3.3%, Figure 3's heights) use mapped land
+excluding open water. Conversion rates use that cover's own 1985 area. Name the
+denominator wherever a share appears; the dashboard uses the same two.
+
+**The data CSV is complete and annual.** `virginia_land_cover_1985_2025_data.csv`
+carries every year for every place (133 × 41 = 5,453 rows): new development and
+its five origins, the four development types, all developed land, forest and
+farmland. It is built by merging the three annual source tables on GEOID and
+year; a blank cell stops the build. Figures may still draw five-year intervals,
+but the export is never thinned to match them.
+
 ## 3. Title and framing
 
 > **A Satellite View of Virginia: Where Developed Land Expanded and What It
@@ -137,8 +154,8 @@ about, and the article ends with one larger call to action.
    forest.
 
 3. **The pace of development has stabilized, and developed open space accounts
-   for about half of new development.** Peak 2000–2005 at ~141,000 acres per
-   five-year interval; 2020–2025 at ~84,000, about **41% below** the peak; each
+   for about half of new development.** Peak 2001–2005 at ~141,000 acres per
+   five-year interval; 2021–2025 at ~84,000, about **41% below** the peak; each
    interval since about 2010 adds 79,000–84,000. Composition in 2025:
    **51%** open space, **28%** low, **17%** medium, **4%** high. In 1990 open
    space was about 71%; it fell to around 50% by 2005 and has barely moved
@@ -158,7 +175,7 @@ and data on GitHub) and the citation.
 | 2 | Virginia's changing landscape at county and local scales | Leaflet map, two tabs, over the five-year snapshots |
 | 3 | Northern Virginia: 17% of new development on 3% of the land | Counties and independent cities extruded by share developed since 1985; animated, with a 2D view |
 | 4 | 7.1% of farmland converted, against 2.6% of forest | The 1985 forest and farmland as a fixed surface, with conversion layered on by year, and two columns for the statewide rates |
-| 5 | New development peaked in 2000–2005 and stabilized after 2010 | Acres first classified as developed per five-year interval |
+| 5 | New development peaked in 2001–2005 and stabilized after 2010 | Acres first classified as developed per five-year interval |
 | 6 | Developed open space is about half of new development, and the mix has been stable since 2010 | 100% stacked bar, four development types, 1990–2025 |
 
 **Figure 2** has two tabs, **County View first and open by default**, then
@@ -179,7 +196,7 @@ drawn flat as an outline on the basemap, so the places where development has
 been heaviest stay legible. Height is an analytical extrusion, not terrain or
 building height, and the note says so.
 
-**Figure 4** has to be rates, not acres. Forest and farmland gave up almost
+**Figure 4** has to be rates, not acres. The paragraph before it says the map shows forest and farmland as they stood in 1985 and reveals where they have since given way to development; it never says the map shows each year's land cover. Forest and farmland gave up almost
 exactly the same number of acres, so a chart of acres says "these are the
 same"; divided by what each started with, they separate immediately. The
 surface is the 1985 forest and farmland, held still; the slider moves only the
@@ -353,7 +370,8 @@ generate/
 format/
   09_embed_fonts      the site's typefaces as data URIs
   11_embed_maps       inline rasters as data URIs
-  14_summary_table    the article's tables and its two CSVs
+  14_summary_table    the article's tables and its two CSVs (the data CSV is merged
+                      from the three annual source tables: all 41 years, no blanks)
   15_build_pages      render the article with Quarto
   18_scrolly          derive the scrolling version from it
   23_verify_numbers   check the prose against the CSVs
