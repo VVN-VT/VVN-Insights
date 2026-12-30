@@ -91,8 +91,7 @@ for page, wanted in PAGES.items():
 # looks for embeddable figures.
 for chart in ("04_v8_fig2_pace.html", "05_v8_fig5_composition.html",
               "06_v8_fig2_3d_footprint.html",
-              "09_v8_fig1_swipe.html", "11_v8_fig_conversion_3d.html",
-              "12_v8_fig_dev_animation.html", "12_v8_fig_newdev_map.html"):
+              "09_v8_fig1_swipe.html", "11_v8_fig_conversion_3d.html"):
     (OUT / chart).write_text((MAPS / chart).read_text())
     print(f"  {chart}: no rasters, copied as is")
 print(f"  {total:.1f} MB in maps/embedded/")
