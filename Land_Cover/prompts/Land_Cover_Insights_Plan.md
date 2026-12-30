@@ -164,8 +164,9 @@ about, and the article ends with one larger call to action.
 Close with a short "What these changes mean for Virginia" section — four
 bullets (farmland preservation, forest conservation, housing and
 infrastructure, planning for future growth), no new numbers — then references,
-"The data behind this article" (one sentence and one link to the article's code
-and data on GitHub) and the citation.
+"The data behind this article" (one sentence that ends with the link to the
+article's code and data on GitHub: "Please find code and data here: Article code
+and data (GitHub)") and the citation.
 
 ## 5. The six figures
 
