@@ -1,0 +1,367 @@
+---
+title: "A Satellite View of Virginia: Where Developed Land Expanded and What It Replaced, 1985–2025"
+author: [Yujuan Gao, Le Wang]
+date: today
+date-format: "MMMM D, YYYY"
+lang: en-US
+format:
+  html:
+    theme: [cosmo, styles_vvn_landcover.scss, fonts_vvn.scss]
+    toc: false
+    number-sections: false
+    smooth-scroll: true
+    fig-width: 8
+    fig-height: 4.5
+    fig-dpi: 150
+    embed-resources: false
+    link-external-icon: true
+    include-in-header:
+      - text: |
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+::: {.vvn-header}
+## A Satellite View of Virginia: Where Developed Land Expanded and What It Replaced, 1985–2025 {.unnumbered .unlisted}
+
+::: {.vvn-byline}
+By **Yujuan Gao and Le Wang** · Visualizing Virginia's Numbers (VVN) · Virginia Tech · Published {{PUBDATE}}
+:::
+
+<details class="vvn-note-readers">
+<summary>A Note to Our Readers</summary>
+<div class="body">
+
+**Visualizing Virginia's Numbers (VVN)** is a data science platform at Virginia
+Tech. We take public data about the Commonwealth, describe what it shows, and
+build interactive visualizations so that readers can see it for themselves. Our
+work is descriptive: we report what the measurements say, and we try to be
+clear about what they cannot say.
+
+**Tell us when we are wrong, or how we could do better.** If you spot an error,
+a figure that misleads, or a claim the data does not support, we want to hear
+about it. We want the other kind of feedback just as much: a chart that would
+have made the point better than ours does, a comparison we should have drawn,
+a color or a scale that is doing the reader no favors, something worth
+measuring that we have not measured.
+
+And if you would rather show than tell, [the code](scripts/) that produced
+every figure on this page is here to be read, run and argued with. We would
+like to build these with you — send a figure, a fix, a better way to draw
+something, or a question about how a number was reached. Researchers,
+subject-matter experts, planners, farmers, and anyone who knows a place better
+than a satellite does are all invited in; local knowledge regularly catches
+what a 30-meter pixel misses.
+
+**How we used AI.** The Earth Engine reductions, the figure code, the page
+build and the prose were written with AI assistance. Every number here was
+computed from the source data by code in this repository, not written by a
+language model, and checked against the data before publication. The findings
+and the framing are ours.
+
+**The prompt that made this post:** [the brief](references/prompts/land%20cover.md).
+
+</div>
+</details>
+:::
+
+::: {.vvn-lede}
+From the growing communities of Loudoun County to the outskirts of Richmond and the rolling farmland of the Shenandoah Valley, Virginia's landscape has changed significantly over the past forty years. New neighborhoods, shopping centers, and roads have appeared in places that were once open fields or forests. These changes are part of everyday life for many Virginians, yet their full scale is not always easy to see.
+
+How much has Virginia changed since 1985? Where has development spread the most? And what has happened to the farmland and forests that once occupied these areas?
+
+Satellite imagery offers a unique way to look back in time. Drawing on forty years of land-cover data from the [**U.S. Geological Survey's Annual National Land Cover Database (Annual NLCD), Collection 1.2**[A national land-cover map derived from Landsat satellite imagery, released in 2026. It provides annual land-cover classifications for the contiguous United States at 30-meter resolution — just over a fifth of an acre per pixel — from 1985 to 2025.<br>[USGS Annual NLCD Collection 1.2](https://www.usgs.gov/centers/eros/news/annual-nlcd-collection-12-now-available) · [Earth Engine Community Catalog](https://gee-community-catalog.org/projects/annual_nlcd/)]{.tipbox}]{.vvn-tip tabindex="0"}, we explore how Virginia's landscape has changed between 1985 and 2025.
+
+Derived from Landsat satellite imagery, the dataset provides annual land-cover observations at a 30-meter spatial resolution. Compared with traditional agricultural data sources such as the Census of Agriculture, which is conducted every five years, satellite-derived land-cover data offer more frequent observations and finer geographic detail. That lets us examine landscape change across the Commonwealth, and follow how individual communities have changed over time.
+
+In this edition of VVN Insights, we share **three key findings about how Virginia's landscape has changed, what development has replaced, and how development itself has changed over time.** Through interactive maps, readers can explore these changes across the state and discover how their own communities have changed over time.
+:::
+
+::: {.vvn-stats-row}
+::: {.vvn-stat}
+[848K]{.big-number}
+[Acres of new development since 1985]{.stat-label}
+:::
+
+::: {.vvn-stat}
+[2.8×]{.big-number}
+[Farmland conversion rate compared with forest]{.stat-label}
+:::
+
+::: {.vvn-stat}
+[51%]{.big-number}
+[Of new development is classified as developed open space]{.stat-label}
+:::
+:::
+
+<details class="vvn-about">
+<summary>Behind the Scenes</summary>
+<div class="vvn-about-body">
+
+**Why we did this.** Virginia argues about land constantly — farmland preservation, housing supply, data centers, solar siting — and much of that argument runs on anecdote, because the evidence is scattered across agencies that each measure something different. Satellites measure one thing consistently. This post is not an argument for or against development; it shows what changed, where, and what was there before.
+
+**How we measured it.** Land that was not developed in 1985 enters the count in the first year it is classified as developed and stays counted, so the total only rises and no acre is counted twice. Every figure rests on the same total mapped area of 27,375,151 acres, across Virginia's 133 counties and independent cities on 2018 Census boundaries. — the land carrying a recognized class in all nine five-year snapshots. In Figure 4, column height represents the measured conversion rate, not terrain and not buildings.
+
+**Terminology.** *Developed* means land classified by how much hard surface covers it, in four classes: developed open space (under 20% hard surfaces), low intensity (20–49%), medium intensity (50–79%) and high intensity (80% or more). In the article these are named by what they look like on the ground — golf courses, parks and lawns; lower-density residential neighborhoods; more densely developed neighborhoods; commercial centers and large paved parking areas — with the thresholds on hover. *Farmland* means land classified as pasture, hay or crops; a field reclassified as developed has not necessarily stopped being farmed.
+
+**Want to know more?** This page carries the statewide findings. Everything county by county — the full annual series for all 133 counties and independent cities, rankings, comparisons and the downloadable table — is in the [VVN land-cover dashboard](https://vvn-vt-land-cover-dashboard.share.connect.posit.cloud).
+
+</div>
+</details>
+
+---
+
+## 1. Virginia's landscape has changed significantly, with new development concentrated in Northern Virginia {.finding}
+
+### 1.1 Forests still cover most of Virginia, but developed land has expanded
+
+Let's begin with a view of Virginia from above. In 2025, forests covered approximately **51%** of the Commonwealth's mapped area, followed by farmland at **19%** and developed land at **11%**.
+
+Comparing this landscape with 1985 reveals how Virginia has changed over the past four decades. Although forests remain the largest land-cover type, their total area has declined significantly. Farmland has also decreased, while developed land has expanded.
+
+Between 1985 and 2025, Virginia experienced a net decline of approximately **1.4 million acres of forest** and **268,000 acres of farmland**. Over the same period, developed land increased from 2.25 million to 3.05 million acres, a net increase of approximately **800,000 acres**.
+
+The animated map shows how Virginia's landscape has changed, while the chart underneath shows how Virginia's land-cover composition changed between 1985 and 2025.
+
+::: {.map-card}
+<iframe scrolling="no" src="../../assets/maps/09_v8_fig1_swipe.html" height="640" style="width:100%;border:none;min-height:280px;" title="Virginia land cover in 1985 and in 2025, wiped against each other"></iframe>
+:::
+
+::: {.vvn-note}
+**Note:** USGS Annual NLCD, Collection 1.2. The map compares land-cover classifications in 1985 and 2025. The chart shows each land-cover type as a percentage of Virginia's total mapped area. Both years use a consistent total mapped area of approximately 27.4 million acres.
+:::
+
+### 1.2 Landscape changes vary widely across Virginia's communities
+
+The statewide picture tells only part of the story. Looking more closely reveals considerable differences in how individual communities have changed.
+
+Forest remains the largest land-cover type across much of southern and western Virginia, while developed land occupies a greater share of the landscape around many urban centers.
+
+Figure 2 offers two ways to explore these differences. The **County View** shows broader patterns in how land-cover composition has changed across Virginia's counties and independent cities. The **Local View** takes us closer to the landscape, allowing readers to explore how individual places have changed over time.
+
+::: {.vvn-how}
+Switch between the two views to discover what has happened in your county, your neighborhood, or another place familiar to you.
+:::
+
+::: {.map-card}
+<iframe scrolling="no" src="../../assets/maps/01_v8_map1_land_cover_2d.html" height="620" style="width:100%;border:none;min-height:240px;" title="Virginia land cover: county view and local view, 1985 to 2025"></iframe>
+:::
+
+::: {.vvn-note}
+**Note:** USGS Annual NLCD, Collection 1.2, five-year snapshots from 1985 to 2025. The County View identifies the largest land-cover type in each county and independent city: color identifies the largest land-cover type, and color intensity represents its share of the mapped area, from about a third to nearly all of it. Play the animation to see how land cover has changed over time. The Local View displays the satellite-derived land-cover classification at approximately 250-meter display resolution, based on the original 30-meter dataset; hover over a location to view its land cover in 1985 and in the year shown, along with the approximate land-cover composition within a 5-kilometer-wide area surrounding that location.
+:::
+
+### 1.3 New development has been concentrated in Northern Virginia
+
+Among the changes visible across Virginia, development has been especially concentrated around major urban centers.
+
+Between 1985 and 2025, approximately **848,000 acres** of land were first classified as developed across the Commonwealth. New development has been unevenly distributed.
+
+Northern Virginia stands out. Nine counties and independent cities in this region account for approximately **3.3% of Virginia's land area** but contributed **17.1%** of the state's new development. Loudoun County alone accounted for approximately 7.4% of statewide new development, while Fairfax and Prince William counties together contributed another 9.4%.
+
+The three-dimensional map below brings these geographic differences into focus. As development accumulates over time, concentrations emerge around Northern Virginia, Richmond and Hampton Roads, showing how differently communities across the Commonwealth have experienced growth.
+
+::: {.vvn-how}
+Play the animation to follow the expansion of developed land from 1985 to 2025, or switch to the 2D map to compare counties and independent cities.
+:::
+
+::: {.map-card}
+<iframe scrolling="no" src="../../assets/maps/06_v8_fig2_3d_footprint.html" height="720" style="width:100%;border:none;min-height:300px;" title="Cumulative development by county and independent city, extruded in three dimensions, 1985 to 2025"></iframe>
+:::
+
+::: {.vvn-note}
+**Note:** USGS Annual NLCD, Collection 1.2, 1985–2025. Column height represents the cumulative share of each county's or independent city's mapped area that was first classified as developed after 1985. Land already classified as developed in 1985 is excluded. Each location first classified as developed enters the cumulative total only once. Counties and independent cities below about 6.7% developed since 1985 — 101 of the 133 — are drawn flat, as an outline on the basemap rather than a block, so the places where conversion has been heaviest stay legible; their color still carries the same measure.
+:::
+
+::: {.vvn-explore}
+**Want to know more?** Explore how land cover and development have changed in your county through the VVN Land Cover Dashboard. [View the dashboard →](https://vvn-vt-land-cover-dashboard.share.connect.posit.cloud)
+:::
+
+---
+
+## 2. Development has replaced both forests and farmland, with farmland converted at a higher rate {.finding}
+
+As development has expanded across Virginia, it has transformed landscapes that were previously occupied by other types of land cover. What was there before?
+
+### 2.1 Forests and farmland account for more than 90% of new development
+
+Every acre of new development was once part of a different landscape.
+
+Looking back to 1985 reveals that forests and farmland accounted for most of Virginia's new development. Of the approximately 848,000 acres of new development over the past four decades, around **398,000 acres** were originally forest and **394,000 acres** were farmland.
+
+Together, forests and farmland account for more than **90%** of Virginia's new development, contributing nearly equal amounts of land.
+
+### 2.2 Farmland has been converted to development at nearly three times the rate of forest
+
+Although forests and farmland have contributed nearly equal amounts of land to development, the share of their original area converted to development differs significantly.
+
+In 1985, Virginia had approximately **15.5 million acres of forest** and **5.5 million acres of farmland**. By 2025, approximately **7.1%** of the original farmland had been converted to development, compared with **2.6%** of the original forest.
+
+Farmland has been converted to development at nearly **three times** the rate of forest.
+
+These patterns also vary across communities. In Rockingham County, farmland accounted for approximately 86% of new development, while in Chesterfield County former forest accounted for approximately 82%.
+
+The map below shows Virginia's forest and farmland as they stood in each year. The two columns show how much of each original land-cover type has been converted to development over time.
+
+::: {.vvn-how}
+Play the animation to follow the conversion from 1985 to 2025, or drag the slider to a year.
+:::
+
+::: {.map-card}
+<iframe scrolling="no" src="../../assets/maps/11_v8_fig_conversion_3d.html" height="430" style="width:100%;border:none;min-height:320px;" title="Virginia's forest and farmland with development since 1985, and the share of each cover converted"></iframe>
+:::
+
+::: {.vvn-note}
+**Note:** USGS Annual NLCD, Collection 1.2, 1985–2025; elevation from NASADEM (NASA Digital Elevation Model). The surface is Virginia's forest and farmland as they stood in **1985** and does not move; the slider moves only the layer on top of it — land that had gone from forest to development by that year in pale pink, and from farmland to development in deep maroon. Each pixel is tinted in proportion to how much of it converted, so the layer shows where conversion happened and is not an area. The two columns are **statewide** rates, not acreage and not rates for the county they stand on: each stands where its cover was most concentrated in 1985 — forest in Russell County, farmland in Augusta County. Forest and farmland each gave up about 396,000 acres, so the columns differ because the denominators do. Farmland includes pasture, hay and cultivated crops.
+:::
+
+::: {.vvn-explore}
+**Want to know more?** Explore how much of your county's original forest and farmland has been converted to development through the VVN Land Cover Dashboard. [View the dashboard →](https://vvn-vt-land-cover-dashboard.share.connect.posit.cloud)
+:::
+
+---
+
+## 3. The pace of development has stabilized, and developed open space accounts for about half of new development {.finding}
+
+Having explored where development occurred and what it replaced, we now turn to how development itself has changed over time: how quickly land has been first classified as developed, and what kind of development it has turned out to be.
+
+### 3.1 The pace of new development has slowed since the early 2000s
+
+Has Virginia been developing more rapidly over time? The satellite record reveals a different pattern.
+
+New development in Virginia peaked between 2000 and 2005, when approximately **141,000 acres** were first classified as developed. By 2020–2025 this figure had declined to approximately **84,000 acres**, around **41% below** its early-2000s peak.
+
+Since around 2010, each five-year period has added approximately **79,000 to 84,000 acres**, a relatively steady pace. Virginia's developed land continues to expand, but at a more moderate pace than two decades ago.
+
+::: {.map-card}
+<iframe scrolling="no" src="../../assets/maps/04_v8_fig2_pace.html" height="380" style="width:100%;border:none;min-height:240px;" title="Acres first classified as developed in each five-year interval, 1985 to 2025"></iframe>
+:::
+
+::: {.vvn-note}
+**Note:** USGS Annual NLCD, Collection 1.2, 1985–2025. Each data point shows the area first classified as developed during the corresponding five-year period. Each location is counted once, in the period when it is first classified as developed.
+:::
+
+### 3.2 Developed open space accounts for approximately half of Virginia's new development
+
+When we think about development, buildings, roads and parking lots often come to mind. Virginia's new development, however, includes a wider range of landscapes.
+
+By 2025, approximately **51%** of the land first classified as developed since 1985 was classified as [developed open space[**Developed open space**: less than 20% of the ground is covered by hard surfaces, such as buildings and pavement.]{.tipbox}]{.vvn-tip tabindex="0"}, which includes landscapes such as parks, golf courses and residential lawns.
+
+Another **28%** was classified as [low-intensity development[**Low intensity**: 20 to 49% of the ground is covered by hard surfaces, such as buildings and pavement.]{.tipbox}]{.vvn-tip tabindex="0"}, typically associated with residential neighborhoods. [Medium-intensity development[**Medium intensity**: 50 to 79% of the ground is covered by hard surfaces, such as buildings and pavement.]{.tipbox}]{.vvn-tip tabindex="0"}, such as more densely built neighborhoods and commercial areas, accounted for approximately **17%**. [High-intensity development[**High intensity**: 80 to 100% of the ground is covered by hard surfaces, such as buildings and pavement.]{.tipbox}]{.vvn-tip tabindex="0"}, including heavily built and paved areas, accounted for the remaining **4%**.
+
+The mix of development types has also changed over time. Developed open space accounted for approximately 71% of total new development since 1985 as of 1990, declining to around 50% by 2005 as more densely built areas accounted for a growing share.
+
+Since around 2010, however, the relative shares of the four development types have remained relatively stable. Together, these trends suggest that Virginia has entered a period in which both the pace and the composition of new development have changed relatively little compared with earlier decades.
+
+::: {.map-card}
+<iframe scrolling="no" src="../../assets/maps/05_v8_fig5_composition.html" height="540" style="width:100%;border:none;min-height:300px;" title="The composition of Virginia's new development by class, 1990 to 2025, as a 100% stacked bar chart"></iframe>
+:::
+
+::: {.vvn-note}
+**Note:** USGS Annual NLCD, Collection 1.2, 1985–2025. Each bar is the share of all land developed since 1985, by its most recent developed classification, and represents the mix of total new development by the corresponding year. Development intensity is determined by the percentage of ground covered by impervious surfaces within each classified pixel. Examples in the narrative illustrate typical landscapes associated with these classifications.
+:::
+
+::: {.vvn-explore}
+**Want to know more?** Explore how the pace and mix of development types have changed in your county through the VVN Land Cover Dashboard. [View the dashboard →](https://vvn-vt-land-cover-dashboard.share.connect.posit.cloud)
+:::
+
+---
+
+## What these changes mean for Virginia {.finding}
+
+Virginia's landscape has changed significantly over the past four decades, but these changes tell different stories across the Commonwealth. For some communities, development means new housing, businesses, and economic opportunities. For others, it raises questions about preserving agricultural land, protecting natural resources, and managing future growth.
+
+- **Farmland preservation.** Farmland and forests have contributed nearly equal amounts of land to Virginia's development since 1985. However, because farmland covers a much smaller share of the state, its relative conversion rate has been considerably higher. For agricultural communities, these changes raise important questions about balancing development opportunities with the long-term availability of land for farming and maintaining rural landscapes.
+
+- **Forest conservation and environmental resources.** Virginia has experienced a net decline of approximately 1.4 million acres of forest since 1985. However, not all forest loss necessarily represents permanent development. Some changes may be associated with timber harvesting and subsequent regrowth. Understanding these differences is important for protecting wildlife habitats, water resources, and the long-term health of Virginia's forests.
+
+- **Housing, infrastructure, and community growth.** About half of Virginia's new development is classified as developed open space. This highlights the importance of looking beyond the total acreage of development to understand what growth looks like on the ground. Different patterns of development can have different implications for housing, transportation, public services, and the availability of green spaces.
+
+- **Planning for future growth.** Although Virginia continues to develop, the pace of land conversion has slowed compared with its peak in the early 2000s. This historical perspective can help communities better understand their growth patterns and inform conversations about future development, infrastructure investment, and land conservation.
+
+::: {.vvn-cta}
+### Explore Virginia's Changing Landscape
+
+Discover how your community has changed, compare development patterns across counties, and explore the data behind these findings.
+
+[Explore the VVN Land Cover Dashboard →](https://vvn-vt-land-cover-dashboard.share.connect.posit.cloud)
+:::
+
+---
+
+::: {.vvn-endmatter}
+
+
+## References
+
+::: {.vvn-refs}
+
+1. U.S. Geological Survey (2026). *Annual NLCD Collection 1.2.* USGS Earth Resources Observation and Science Center.
+   <https://www.usgs.gov/centers/eros/news/annual-nlcd-collection-12-now-available>
+
+2. U.S. Geological Survey. [Annual NLCD accuracy and validation](https://www.usgs.gov/centers/eros/how-can-i-learn-more-about-accuracy-these-data).
+
+3. Gorelick, N. et al. (2017). Google Earth Engine: Planetary-scale geospatial analysis for everyone. *Remote Sensing of Environment*, 202, 18–27. doi:[10.1016/j.rse.2017.06.031](https://doi.org/10.1016/j.rse.2017.06.031).
+
+4. Homer, C. et al. (2020). Conterminous United States land cover change patterns 2001–2016 from the 2016 National Land Cover Database. *ISPRS Journal of Photogrammetry and Remote Sensing*, 162, 184–199. doi:[10.1016/j.isprsjprs.2020.02.019](https://doi.org/10.1016/j.isprsjprs.2020.02.019).
+
+5. U.S. Census Bureau (2018). *TIGER/Line shapefiles: Virginia counties and county equivalents.*
+   <https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html>
+
+:::
+
+## The data behind this article
+
+Every figure on this page is built from these two county-level tables.
+
+::: {.vvn-refs}
+[Download the record, year by year (CSV)](virginia_land_cover_1985_2025_data.csv) &nbsp;·&nbsp;
+[Download land cover at the snapshots (CSV)](virginia_land_cover_1985_2025_cover.csv)
+
+:::
+
+## How to cite this article
+
+::: {.vvn-cite}
+Gao, Y., & Wang, L. (2026). *A Satellite View of Virginia: Where Developed Land Expanded and What It Replaced, 1985–2025.* Visualizing Virginia's Numbers, Virginia Tech.
+:::
+
+::: {.vvn-colophon}
+Produced by Yujuan Gao and Le Wang · Visualizing Virginia's Numbers · Virginia Tech
+:::
+
+:::
+
+```{=html}
+<script>
+window.addEventListener("message", function (e) {
+  var d = e.data;
+  if (!d) return;
+  var frames = document.querySelectorAll(".map-card iframe");
+
+  // a figure reporting its own height
+  if (d.vvnMapHeight) {
+    frames.forEach(function (f) {
+      if (f.contentWindow === e.source) f.style.height = d.vvnMapHeight + "px";
+    });
+    return;
+  }
+
+  // The timeline is shared: whichever figure the reader moves, the other two
+  // follow. Only reader actions are broadcast, never the animation tick, and
+  // the message is never sent back to the figure it came from.
+  if (d.vvnMap) {
+    frames.forEach(function (f) {
+      if (f.contentWindow !== e.source) {
+        try { f.contentWindow.postMessage(d, "*"); } catch (err) {}
+      }
+    });
+  }
+});
+</script>
+```
