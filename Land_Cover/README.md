@@ -19,6 +19,7 @@ scripts turn those reductions into the article's six interactive figures.
 ```
 Land_Cover/
 ├── datasets/            the reduced data (below)
+├── prompts/             the brief the article was generated from (current version)
 └── scripts/generate/    the code that draws the figures, and the Earth Engine steps
 ```
 
@@ -36,6 +37,14 @@ Land_Cover/
 | `nlcd_asset_audit.json`, `run_manifest.json` | Which Earth Engine assets were read, and a record of the run |
 
 `GEOID` is the five-digit FIPS code (`51…`).
+
+### `prompts/`
+
+[`prompts/land cover.md`](prompts/land%20cover.md) is the complete specification for the
+published article: data and the one counting rule that fixes every number, the
+three findings, the six figures and their encoding rules, house style, honesty
+rules, and the build checks. Following it from an empty folder should reproduce the
+article. It describes the current version only.
 
 ## The figures
 
