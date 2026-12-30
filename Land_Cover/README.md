@@ -40,7 +40,7 @@ Land_Cover/
 
 ### `prompts/`
 
-[`prompts/land cover.md`](prompts/land%20cover.md) is the complete specification for the
+[`prompts/Land_Cover_Insights_Plan.md`](prompts/Land_Cover_Insights_Plan.md) is the complete specification for the
 published article: data and the one counting rule that fixes every number, the
 three findings, the six figures and their encoding rules, house style, honesty
 rules, and the build checks. Following it from an empty folder should reproduce the
