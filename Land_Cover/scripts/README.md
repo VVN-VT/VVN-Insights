@@ -87,10 +87,10 @@ Retired (`generate/_retired/`): `13_record_chart.py` and `21_conversion_chart.py
 Nothing builds them.
 
 Steps 10-25 read cached reductions and committed rasters, so the article
-rebuilds offline. Run from `01_land cover/`:
+rebuilds offline. Run from `Land_Cover/` (in the VVN-Insights repo; `01_land cover/` in the source project):
 
 ```
-cd "insights page/01_land cover"
+cd Land_Cover
 G=scripts/generate; F=scripts/format
 python $G/10_maps.py && python $G/12_pace_chart.py && python $G/16_maps_3d.py \
   && python $G/17_swipe_change.py && python $G/20_composition_chart.py \
