@@ -37,7 +37,7 @@ import numpy as np
 from PIL import Image
 
 HERE = pathlib.Path(__file__).resolve().parent
-ROOT = HERE.parent.parent / "assets"
+ROOT = HERE.parent / "assets"
 (ROOT / "maps").mkdir(parents=True, exist_ok=True)   # a fresh checkout has no assets/maps yet
 FRAMES = ROOT / "frames"
 DATA = ROOT.parent / "datasets"

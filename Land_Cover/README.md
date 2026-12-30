@@ -18,9 +18,9 @@ scripts turn those reductions into the article's six interactive figures.
 
 ```
 Land_Cover/
-├── datasets/            the reduced data (below)
-├── prompts/             the brief the article was generated from (current version)
-└── scripts/generate/    the code that draws the figures, and the Earth Engine steps
+├── datasets/    the reduced data (below)
+├── prompts/     the brief the article was generated from (current version)
+└── scripts/     six scripts, one per figure, numbered in the article's order
 ```
 
 ### `datasets/`
@@ -48,60 +48,38 @@ article. It describes the current version only.
 
 ## The figures
 
-Six scripts, one per figure. Each writes a self-contained HTML file to
-`assets/maps/`.
+Six scripts, numbered in the order the figures appear in the article. Each writes
+a self-contained HTML file to `assets/maps/`.
 
-| Fig. | Shows | Script | Output |
+| Script | Fig. | Shows | Output |
 |---|---|---|---|
-| 1 | Land cover in 1985 and 2025, wiped against each other | `17_swipe_change.py` | `09_v8_fig1_swipe.html` |
-| 2 | County view and local view of land cover over time | `10_maps.py` | `01_v8_map1_land_cover_2d.html` |
-| 3 | Cumulative development by county, extruded in 3D | `16_maps_3d.py` | `06_v8_fig2_3d_footprint.html` |
-| 4 | Forest and farmland converted to development | `22_conversion_3d.py` | `11_v8_fig_conversion_3d.html` |
-| 5 | Pace of new development, per five-year interval | `12_pace_chart.py` | `04_v8_fig2_pace.html` |
-| 6 | Mix of development types (open space to high intensity) | `20_composition_chart.py` | `05_v8_fig5_composition.html` |
+| `01_swipe_change.py` | 1 | Land cover in 1985 and 2025, wiped against each other | `09_v8_fig1_swipe.html` |
+| `02_maps.py` | 2 | County view and local view of land cover over time | `01_v8_map1_land_cover_2d.html` |
+| `03_maps_3d.py` | 3 | Cumulative development by county, extruded in 3D | `06_v8_fig2_3d_footprint.html` |
+| `04_conversion_3d.py` | 4 | Forest and farmland converted to development | `11_v8_fig_conversion_3d.html` |
+| `05_pace_chart.py` | 5 | Pace of new development, per five-year interval | `04_v8_fig2_pace.html` |
+| `06_composition_chart.py` | 6 | Mix of development types (open space to high intensity) | `05_v8_fig5_composition.html` |
 
-`16_maps_3d.py` also writes two dashboard figures when a `dashboard/` folder sits
+`03_maps_3d.py` also writes two dashboard figures when a `dashboard/` folder sits
 beside this repo, and skips them otherwise.
 
 ## Running it
 
-The figure scripts read rendered rasters and cached reductions from `assets/`
-(`frames/`, `_checkpoints/`, `_lib/`). **That folder is not stored in this
-repo**, so build it first with the Earth Engine steps, then draw the figures.
-
-### 1. Build the inputs (Earth Engine)
-
-Needs the `ee` package, `earthengine authenticate`, and your own Google Cloud
-project in place of `EE_PROJECT` in `scripts/generate/vvn_common.py`.
-
-| Step | Script | Writes |
-|---|---|---|
-| 00 | `00_download_nlcd.py` | asset audit, county outlines, run manifest |
-| 01 | `01_source_by_year.py` | `_checkpoints/source_by_year/` |
-| 02 | `02_cumulative.py` | `_checkpoints/cumulative/` |
-| 03 | `03_cumulative_annual.py` | `_checkpoints/cumulative_annual/` and the cumulative development CSV |
-| 04 | `04_cumdev_class_annual.py` | `_checkpoints/cumdev_class_annual/` and the development-type CSV |
-| 05 | `05_rasters.py` | cover, new-development and hillshade frames |
-| 06 | `06_dem.py` | NASADEM elevation frame |
-| 07 | `07_county_cover_annual.py` | `county_cover_by_year.csv` |
-| 08 | `08_annual_frames.py` | `frames/annual/` |
-| 19 | `19_county_cover_snapshots.py` | `county_cover_snapshots.json` |
-
-`10_maps.py` also reads Leaflet from `assets/_lib/` (`leaflet.js`, `leaflet.css`);
-download it from leafletjs.com.
-
-### 2. Draw the figures (offline)
-
-Python 3 with `numpy`, `pandas` and `Pillow`. From this folder:
+Python 3 with `numpy`, `pandas` and `Pillow`. The scripts read rendered rasters and
+cached reductions from `assets/` (`frames/`, `_checkpoints/`, `_lib/`), which this
+repo does **not** carry, together with `datasets/`. Place `assets/` beside
+`datasets/`, then from this folder:
 
 ```bash
-for s in 10_maps 12_pace_chart 16_maps_3d 17_swipe_change \
-         20_composition_chart 22_conversion_3d; do
-  python scripts/generate/$s.py
-done
+for s in scripts/0*.py; do python "$s"; done
 ```
 
-Open any file in `assets/maps/` in a browser.
+Open any file in `assets/maps/` in a browser. The Earth Engine steps that produce
+`datasets/` and `assets/`, and the page-building scripts, are not part of this repo.
+
+The prompt in `prompts/` describes the full build with the project's original step
+numbers. They map to these scripts as 17 → 01, 10 → 02, 16 → 03, 22 → 04, 12 → 05
+and 20 → 06.
 
 ## Reading the figures
 

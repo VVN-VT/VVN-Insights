@@ -24,7 +24,7 @@ between them is not also moving between two designs.
 """
 import json, pathlib
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent.parent / "assets"
+ROOT = pathlib.Path(__file__).resolve().parent.parent / "assets"
 (ROOT / "maps").mkdir(parents=True, exist_ok=True)   # a fresh checkout has no assets/maps yet
 ANN = ROOT / "_checkpoints" / "cumulative_annual"
 OUT = ROOT / "maps" / "04_v8_fig2_pace.html"

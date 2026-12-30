@@ -23,7 +23,7 @@ are the numbers in the text.
 import json
 import pathlib
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent.parent / "assets"
+ROOT = pathlib.Path(__file__).resolve().parent.parent / "assets"
 (ROOT / "maps").mkdir(parents=True, exist_ok=True)   # a fresh checkout has no assets/maps yet
 CLS = ROOT / "_checkpoints" / "cumdev_class_annual"
 OUT = ROOT / "maps" / "05_v8_fig5_composition.html"

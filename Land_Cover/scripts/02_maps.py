@@ -71,7 +71,7 @@ import json, re
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent   # the scripts folder
-ROOT = HERE.parent.parent / "assets"            # beside the scripts
+ROOT = HERE.parent / "assets"            # beside the scripts
 (ROOT / "maps").mkdir(parents=True, exist_ok=True)   # a fresh checkout has no assets/maps yet
 MAPS, FRAMES, CACHE = ROOT/"maps", ROOT/"frames", ROOT/"_checkpoints"
 DATA = ROOT.parent/"datasets"               # beside assets/

@@ -30,7 +30,7 @@ import base64, io, json, math, pathlib
 import numpy as np
 from PIL import Image
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent.parent / "assets"
+ROOT = pathlib.Path(__file__).resolve().parent.parent / "assets"
 (ROOT / "maps").mkdir(parents=True, exist_ok=True)   # a fresh checkout has no assets/maps yet
 DATA = ROOT.parent / "datasets"
 CACHE = ROOT / "_checkpoints"

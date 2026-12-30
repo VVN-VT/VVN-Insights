@@ -31,7 +31,7 @@ import base64, io, json, pathlib
 import numpy as np
 from PIL import Image, ImageFilter
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent.parent / "assets"
+ROOT = pathlib.Path(__file__).resolve().parent.parent / "assets"
 (ROOT / "maps").mkdir(parents=True, exist_ok=True)   # a fresh checkout has no assets/maps yet
 MAPS = ROOT / "maps"
 DATA = ROOT.parent / "datasets"
