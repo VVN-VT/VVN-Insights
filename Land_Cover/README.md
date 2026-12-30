@@ -8,14 +8,14 @@ the article's six figures.
 ## Contents
 
 ```
-datasets/    county outlines, the annual and snapshot cover series, the
-             development-intensity series, and the NLCD asset audit
-assets/
-  _checkpoints/   cached Earth Engine reductions (one JSON per year)
-  frames/         rendered 30 m rasters: cover and new development, hillshade, DEM
-  _lib/           Leaflet, read by the map scripts
+datasets/           county outlines, the annual and snapshot cover series, the
+                    development-intensity series, and the NLCD asset audit
 scripts/generate/   the figure scripts (below) and vvn_common.py
 ```
+
+The rendered rasters and cached Earth Engine reductions the figure scripts read
+(`assets/frames/`, `assets/_checkpoints/`) and the bundled Leaflet (`assets/_lib/`)
+are **not stored**. They are rebuilt by the Earth Engine steps below.
 
 ## The figures
 
@@ -28,12 +28,13 @@ scripts/generate/   the figure scripts (below) and vvn_common.py
 | `20_composition_chart.py` | Figure 6: mix of development types | `05_v8_fig5_composition.html` |
 | `22_conversion_3d.py` | Figure 4: forest and farmland converted to development | `11_v8_fig_conversion_3d.html` |
 
-`assets/maps/` is created on first run and is not stored.
-
 ## Regenerate the figures
 
-No Earth Engine and no network needed. Python 3 with `numpy`, `pandas` and
-`Pillow`. From this folder:
+The figure scripts (10, 12, 16, 17, 20, 22) read `assets/`, which this repo does
+not carry, so first run the Earth Engine steps in the next section to create it
+(Leaflet for `10_maps.py` must also be placed in `assets/_lib/` as `leaflet.js` and
+`leaflet.css`). Then, with Python 3 and `numpy`, `pandas` and `Pillow`, from this
+folder:
 
 ```bash
 for s in 10_maps 12_pace_chart 16_maps_3d 17_swipe_change \
@@ -42,12 +43,12 @@ for s in 10_maps 12_pace_chart 16_maps_3d 17_swipe_change \
 done
 ```
 
-Each run reproduces the stored figures byte for byte.
+Output goes to `assets/maps/`, created on first run.
 
 ## Re-deriving the data (Earth Engine)
 
 Steps 00-08 and 19 read the Annual NLCD rasters from Earth Engine and write
-`datasets/`, `assets/_checkpoints/` and `assets/frames/`. They need the `ee`
+`datasets/`, `assets/_checkpoints/` and `assets/frames/` (together a few dozen MB). They need the `ee`
 package, a login (`earthengine authenticate`), and your own Cloud project in
 place of `EE_PROJECT` in `scripts/generate/vvn_common.py`.
 

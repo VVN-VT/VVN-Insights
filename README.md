@@ -2,7 +2,7 @@
 
 Data and code behind the **Visualizing Virginia's Numbers (VVN)** Insights
 articles, Virginia Tech. Each article has its own folder. Within it, `datasets/`
-and `assets/` hold what the figures are computed from, and `scripts/` holds the
+holds what the figures are computed from, and `scripts/` holds the
 code that draws them.
 
 | Folder | Article | Status |
